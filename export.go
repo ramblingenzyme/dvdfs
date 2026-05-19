@@ -95,6 +95,8 @@ func (d *ExportDir) Handle(cmd string, args []string) error {
 			return syscall.EINVAL
 		}
 		d.device = args[0]
+		f := NewOSFile(d.device)
+		d.files["dev"] = fileEntry{qid: f.qid, file: f}
 	case "output":
 		if len(args) != 1 {
 			return syscall.EINVAL
